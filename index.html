@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For karına - A Love Letter</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Great+Vibes&family=Montserrat:wght@300;400&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-glow: #ff9a9e;
+            --secondary-glow: #fecfef;
+            --text-dark: #4a154b;
+            --text-light: #ffffff;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #fad0c4 100%);
+            color: var(--text-dark);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Floating Particles Container */
+        #particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            z-index: 1;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        .hero h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 6rem;
+            margin: 0;
+            color: #d81b60;
+            text-shadow: 0 0 20px rgba(255, 154, 158, 0.8), 0 0 40px rgba(254, 207, 239, 0.5);
+            animation: pulseGlow 4s infinite alternate;
+        }
+
+        .hero p.subtitle {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            margin-top: 10px;
+            font-style: italic;
+            color: #880e4f;
+            letter-spacing: 2px;
+        }
+
+        /* Scroll Indicator */
+        .scroll-down {
+            position: absolute;
+            bottom: 40px;
+            font-size: 1rem;
+            color: #880e4f;
+            animation: bounce 2s infinite;
+            text-decoration: none;
+            font-family: 'Cormorant Garamond', serif;
+            letter-spacing: 1px;
+        }
+
+        /* Letter Section */
+        .letter-section {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            z-index: 1;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 800px;
+            box-shadow: 0 8px 32px 0 rgba(216, 27, 96, 0.15);
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        .glass-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .bilingual-text {
+            margin-bottom: 2.5rem;
+        }
+
+        .bilingual-text p.english {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            line-height: 1.8;
+            color: #4a0024;
+            margin-bottom: 0.5rem;
+        }
+
+        .bilingual-text p.russian {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            line-height: 1.8;
+            font-style: italic;
+            color: #880e4f;
+            opacity: 0.85;
+        }
+
+        /* Footer Section */
+        footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .signature {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3rem;
+            color: #d81b60;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes pulseGlow {
+            from { text-shadow: 0 0 10px rgba(255, 154, 158, 0.5); }
+            to { text-shadow: 0 0 25px rgba(216, 27, 96, 0.8), 0 0 50px rgba(254, 207, 239, 0.6); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-15px); }
+            60% { transform: translateY(-7px); }
+        }
+
+        .floating-heart {
+            position: absolute;
+            bottom: -10%;
+            width: 20px;
+            height: 20px;
+            background-color: rgba(255, 182, 193, 0.6);
+            transform: rotate(45deg);
+            animation: floatUp linear infinite;
+        }
+
+        .floating-heart::before,
+        .floating-heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: rgba(255, 182, 193, 0.6);
+            border-radius: 50%;
+        }
+
+        .floating-heart::before {
+            top: -10px;
+            left: 0;
+        }
+
+        .floating-heart::after {
+            top: 0;
+            left: -10px;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) scale(0.5) rotate(45deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-120vh) scale(1.5) rotate(45deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 4.5rem; }
+            .bilingual-text p.english { font-size: 1.3rem; }
+            .bilingual-text p.russian { font-size: 1.1rem; }
+            .glass-card { padding: 2rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="particles"></div>
+
+    <section class="hero">
+        <h1>karına</h1>
+        <p class="subtitle">My soul, my love / Моя душа, моя любовь</p>
+        <a href="#letter" class="scroll-down">Gently scroll down</a>
+    </section>
+
+    <section id="letter" class="letter-section">
+        <div class="glass-card" id="love-card">
+            
+            <div class="bilingual-text">
+                <p class="english">From the moment you entered my life, everything changed. You brought a light so warm and a peace so profound that I cannot imagine my world without you.</p>
+                <p class="russian">С того момента, как ты вошла в мою жизнь, всё изменилось. Ты принесла такой теплый свет и такой глубокий покой, что я не могу представить свой мир без тебя.</p>
+            </div>
+
+            <div class="bilingual-text">
+                <p class="english">Every look, every touch, every quiet moment we share feels like a cinematic dream. You are my safe place and my greatest adventure.</p>
+                <p class="russian">Каждый взгляд, каждое прикосновение, каждое тихое мгновение, которое мы разделяем, похоже на сон из кино. Ты — моя тихая гавань и мое величайшее приключение.</p>
+            </div>
+
+            <div class="bilingual-text">
+                <p class="english">I promise to cherish you, protect our bond, and love you endlessly, in this lifetime and the next.</p>
+                <p class="russian">Я обещаю беречь тебя, защищать нашу связь и любить тебя бесконечно, в этой жизни и в следующей.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <footer>
+        <p class="subtitle" style="color: #880e4f; font-family: 'Cormorant Garamond', serif; font-size: 1.2rem;">Forever yours / Навсегда твой</p>
+        <div class="signature">With all my heart</div>
+    </footer>
+
+    <script>
+        // Intersection Observer for scroll animations (fade in the glass card)
+        document.addEventListener("DOMContentLoaded", () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.3 });
+
+            const target = document.querySelector('#love-card');
+            if (target) {
+                observer.observe(target);
+            }
+
+            // Floating Hearts Generator
+            const particlesContainer = document.getElementById('particles');
+            
+            function createHeart() {
+                const heart = document.createElement('div');
+                heart.classList.add('floating-heart');
+                
+                // Randomize position, size, and animation duration
+                const leftPosition = Math.random() * 100;
+                const animationDuration = Math.random() * 5 + 8; // Between 8s and 13s
+                const scale = Math.random() * 0.5 + 0.5; // Between 0.5 and 1.0
+
+                heart.style.left = `${leftPosition}vw`;
+                heart.style.animationDuration = `${animationDuration}s`;
+                heart.style.transform = `scale(${scale}) rotate(45deg)`;
+                
+                particlesContainer.appendChild(heart);
+
+                // Remove heart after animation to keep DOM clean
+                setTimeout(() => {
+                    heart.remove();
+                }, animationDuration * 1000);
+            }
+
+            // Create a new heart every 800ms
+            setInterval(createHeart, 800);
+        });
+    </script>
+
+</body>
+</html>
